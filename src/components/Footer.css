@@ -1,65 +1,14 @@
+
 .footer {
-  background: var(--bg-white);
-  padding-top: 5rem;
-  padding-bottom: 3rem;
-  transition: background-color var(--transition-normal);
+  background: var(--bg-primary);
+  padding: 5rem 0 3rem;
+  transition: background-color var(--transition-fast);
 }
 
-.footer-newsletter-box {
-  background: var(--bg-card-subtle);
-  border-radius: var(--radius-3xl);
-  padding: 3rem;
-  border: 1px solid var(--border-light);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: 4rem;
-}
-
-.newsletter-text {
-  max-width: 480px;
-}
-
-.newsletter-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.newsletter-desc {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  margin-top: 0.35rem;
-}
-
-.newsletter-form {
-  display: flex;
-  gap: 0.75rem;
-  flex: 1;
-  max-width: 440px;
-}
-
-.newsletter-input {
-  flex: 1;
-  padding: 0.75rem 1.25rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-light);
-  font-size: 0.9375rem;
-  outline: none;
-  background: var(--bg-white);
-  color: var(--text-primary);
-}
-
-.newsletter-input:focus {
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
-}
-
-/* Footer Main Grid */
+/* Footer Layout */
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr);
+  grid-template-columns: 2fr 1fr;
   gap: 3rem;
   padding-bottom: 3rem;
 }
@@ -97,12 +46,18 @@
   list-style: none;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.75rem;
+  padding: 0;
+  margin: 0;
 }
 
 .footer-link {
+  display: inline-block;
+  white-space: nowrap;
   font-size: 0.875rem;
   color: var(--text-secondary);
+  text-decoration: none;
   transition: color var(--transition-fast);
 }
 
@@ -110,7 +65,7 @@
   color: var(--accent-blue);
 }
 
-/* Bottom Centered Copyright */
+/* Copyright */
 .footer-bottom-centered {
   text-align: center;
   padding-top: 2rem;
@@ -131,24 +86,22 @@
   color: var(--accent-blue);
 }
 
-@media (max-width: 900px) {
-  .footer-newsletter-box {
-    flex-direction: column;
-    text-align: center;
-    padding: 2rem;
+/* Responsive */
+@media (max-width: 500px) {
+  .footer {
+    padding: 3rem 0 2rem;
   }
-  .newsletter-form {
-    width: 100%;
-    max-width: 100%;
-    flex-direction: column;
-  }
+
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
   }
-}
 
-@media (max-width: 500px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
+  .footer-brand-info {
+    max-width: 100%;
+  }
+
+  .footer-link {
+    white-space: normal;
   }
 }
