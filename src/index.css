@@ -101,6 +101,8 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   transition: background-color var(--transition-normal), color var(--transition-normal);
+  -ms-overflow-style: none;  
+  scrollbar-width: none;     
 }
 
 a {
@@ -301,3 +303,8 @@ input, textarea, select {
     padding: 0.65rem 1.25rem;
   }
 }
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
