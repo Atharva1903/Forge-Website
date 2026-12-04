@@ -1,18 +1,20 @@
 
 .footer {
   background: var(--bg-primary);
-  padding: 5rem 0 3rem;
+  padding: 4rem 0 2rem;
   transition: background-color var(--transition-fast);
 }
 
 /* Footer Layout */
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 3rem;
+  grid-template-columns: 1.8fr repeat(3, 1fr);
+  gap: 2.5rem;
   padding-bottom: 3rem;
+  align-items: start;
 }
 
+/* Brand */
 .footer-brand-info {
   max-width: 320px;
 }
@@ -31,15 +33,15 @@
   font-size: 0.875rem;
   color: var(--text-secondary);
   line-height: 1.6;
+  max-width: 300px;
 }
 
+/* Footer Columns */
 .footer-col-title {
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--text-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
 }
 
 .footer-links {
@@ -47,14 +49,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 0.4rem;
   padding: 0;
   margin: 0;
 }
 
 .footer-link {
-  display: inline-block;
-  white-space: nowrap;
   font-size: 0.875rem;
   color: var(--text-secondary);
   text-decoration: none;
@@ -68,7 +68,7 @@
 /* Copyright */
 .footer-bottom-centered {
   text-align: center;
-  padding-top: 2rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--border-light);
   font-size: 0.875rem;
   color: var(--text-secondary);
@@ -85,23 +85,56 @@
 .author-link:hover {
   color: var(--accent-blue);
 }
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.footer-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+.footer-social-link:hover {
+  color: var(--accent-blue);
+  transform: translateY(-3px);
+}
 
 /* Responsive */
-@media (max-width: 500px) {
-  .footer {
-    padding: 3rem 0 2rem;
-  }
-
+@media (max-width: 900px) {
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 2rem;
   }
 
   .footer-brand-info {
-    max-width: 100%;
+    grid-column: 1 / -1;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 550px) {
+  .footer {
+    padding: 3rem 0 1.5rem;
   }
 
-  .footer-link {
-    white-space: normal;
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.5rem;
+  }
+
+  .footer-brand-info {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom-centered {
+    font-size: 0.8rem;
   }
 }
